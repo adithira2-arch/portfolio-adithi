@@ -412,6 +412,15 @@
   .video-cover:hover .play-btn{
     transform: scale(1.08);
   }
+  .video-item.ratio-43 .video-cover{
+    aspect-ratio: 4 / 3;
+  }
+  .video-item.portrait .video-cover{
+    height: 56vh;
+    width: calc(56vh * 9 / 16);
+    aspect-ratio: auto;
+    margin: 0 auto;
+  }
   .video-cover.playing .play-btn{
     display:none;
   }
@@ -468,7 +477,7 @@
   .work-section{
     position:relative;
     z-index:2;
-    max-width: 560px;
+    max-width: 780px;
     margin: 0 auto;
     padding: 20px 24px 40px;
     scroll-margin-top: 40px;
@@ -482,6 +491,50 @@
   .work-section .proj{
     background: var(--panel);
     box-shadow: 3px 3px 0 var(--border);
+  }
+  .work-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+  }
+  .work-tile{
+    position:relative;
+    aspect-ratio: 4 / 5;
+    border: 2.5px solid var(--border);
+    border-radius: 16px;
+    overflow:hidden;
+    background: var(--ink-soft);
+    box-shadow: 4px 4px 0 var(--border);
+    cursor:pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .work-tile:hover{
+    transform: translate(-2px,-2px);
+    box-shadow: 6px 6px 0 var(--border);
+  }
+  .work-tile video{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    pointer-events:none;
+  }
+  .tile-label{
+    position:absolute; left:0; right:0; bottom:0;
+    padding: 36px 12px 12px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+    color:#fff;
+  }
+  .tile-label h4{
+    margin:0 0 2px;
+    font-family:'Baloo 2', sans-serif;
+    font-size:1.05rem;
+  }
+  .tile-label p{
+    margin:0;
+    font-size:0.78rem;
+    line-height:1.3;
+    opacity:0.9;
   }
   .disclaimer-box{
     max-width: 320px;
@@ -519,6 +572,236 @@
     opacity:1;
     margin-top:10px;
   }
+
+  /* ---------- intro: icons slide to the side, about unrolls ---------- */
+  .hero{ padding-bottom: 140px; }
+  .about-card{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-rows: 0fr;
+    width: min(520px, calc(100% - 280px));
+    margin: 0 auto;
+    padding-top: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows .9s cubic-bezier(.22,.8,.25,1),
+                opacity .6s ease,
+                padding-top .9s ease,
+                visibility 0s linear .9s;
+  }
+  .about-card.open{
+    grid-template-rows: 1fr;
+    padding-top: 24px;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows .9s cubic-bezier(.22,.8,.25,1),
+                opacity .6s ease,
+                padding-top .9s ease,
+                visibility 0s;
+  }
+  .about-card .window{
+    max-width: none;
+    max-height: none;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .hero.docked .icons{
+    position:absolute;
+    left: 28px;
+    top: 190px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 18px;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    z-index: 4;
+  }
+  @media (max-width: 860px){
+    .about-card{
+      width: calc(100% - 100px);
+      margin: 0 16px 0 auto;
+    }
+    .hero.docked .icons{ left: 12px; top: 175px; gap: 6px; }
+    .hero.docked .icon-btn{ width: 56px; }
+    .hero.docked .icon-label{ display:none; }
+    .hero.docked .icon-glyph{ width: 52px; height: 52px; font-size: 28px; }
+    .about-photo{ width: 92px; height: 92px; margin-left: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .about-card, .about-card.open{ transition: none; }
+  }
+
+  /* ---------- grass strip at the bottom of every page (no snail) ---------- */
+  .ground.slim{ height: 70px; }
+  .ground.slim::before{ top: -28px; height: 44px; }
+  @media (max-width: 800px){
+    .ground.slim{ height: 56px; }
+  }
+
+  /* ---------- second page: scroll-driven video + project description ---------- */
+  .introo-section{
+    position: relative;
+    z-index: 2;
+    height: 230vh;
+  }
+  .introo-stage{
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4vw;
+    padding: 0 6vw 70px;
+    overflow: hidden;
+  }
+  .introo-video-wrap{
+    transform: scale(0.7);
+    transform-origin: center center;
+    will-change: transform;
+    cursor: pointer;
+    border: 3px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 8px 8px 0 var(--border);
+    overflow: hidden;
+    background: #000;
+  }
+  .introo-video-wrap video{
+    display: block;
+    width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+    background: #000;
+  }
+  .introo-text{
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .introo-kicker{
+    margin: 0 0 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .introo-text h2{
+    margin: 0 0 12px;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.1;
+  }
+  .introo-text p{
+    margin: 0 0 14px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 800px){
+    .introo-stage{
+      grid-template-columns: 1fr;
+      align-content: center;
+      gap: 22px;
+      padding: 0 18px 56px;
+    }
+    .introo-video-wrap video{ max-height: 38vh; }
+  }
+
+  /* ---------- third page: vertical ugc video ---------- */
+  .ugc-section{
+    position: relative;
+    z-index: 2;
+    height: 230vh;
+  }
+  .ugc-stage{
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 480px) auto;
+    justify-content: center;
+    align-items: center;
+    gap: 6vw;
+    padding: 0 6vw 70px;
+    overflow: hidden;
+  }
+  .ugc-text{ order: -1; }
+  .ugc-video-wrap{
+    height: 78vh;
+    aspect-ratio: 9 / 16;
+  }
+  .ugc-video-wrap video{
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+  }
+  @media (max-width: 800px){
+    .ugc-stage{
+      grid-template-columns: 1fr;
+      justify-content: stretch;
+      justify-items: center;
+      gap: 20px;
+      padding: 0 18px 56px;
+    }
+    .ugc-text{ order: 0; }
+    .ugc-video-wrap{ height: 46vh; }
+  }
+
+  /* ---------- fourth page: mograph edits fly out into a circle ---------- */
+  .ring-section{
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+  }
+  .ring-stage{
+    --card-w: min(24vw, 250px);
+    --ground-h: 70px;
+    --title-h: 80px;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+  }
+  .ring-title{
+    position: absolute;
+    left: 50%;
+    top: 28px;
+    transform: translateX(-50%);
+    margin: 0;
+    opacity: 0;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .ring-card{
+    position: absolute;
+    left: 50%;
+    top: calc(50% - var(--ground-h) / 2 + var(--title-h) / 2);
+    width: var(--card-w);
+    aspect-ratio: 4 / 3;
+    transform: translate(-50%, -50%) scale(0.5);
+    will-change: transform;
+    border: 3px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 var(--border);
+    overflow: hidden;
+    background: #000;
+    cursor: pointer;
+  }
+  .ring-card video{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  @media (max-width: 800px){
+    .ring-stage{ --card-w: 38vw; --ground-h: 56px; }
+    .ring-title{ top: 30px; }
+  }
 </style>
 </head>
 <body class="dark">
@@ -546,8 +829,18 @@
       <p>creative editor, storyteller</p>
     </header>
 
+    <div class="about-card" id="aboutCard">
+      <div class="window">
+        <div class="window-titlebar">
+          <span>about</span>
+          <button class="window-close" onclick="toggleAboutCard()">✕</button>
+        </div>
+        <div class="window-body" id="aboutCardBody"></div>
+      </div>
+    </div>
+
     <div class="icons">
-      <button class="icon-btn" onclick="openWindow('about')">
+      <button class="icon-btn" onclick="toggleAboutCard()">
         <span class="icon-glyph">🌞</span>
         <span class="icon-label">about</span>
       </button>
@@ -595,19 +888,65 @@
     </div>
   </div>
 
-  <section id="work-section" class="work-section">
-    <h2>works</h2>
-    <div class="proj proj-clickable" onclick="openVideo()">
-      <h4>clients work</h4>
-      <p>edits which crossed millions of views on instagram.</p>
+  <!-- second page: the video file is videos/Introo.mp4 (its name is only in the code, not shown on the site) -->
+  <section class="introo-section" id="introoSection">
+    <div class="introo-stage" id="introoStage">
+      <div class="introo-video-wrap" id="introoWrap" onclick="playVideo(this)">
+        <video id="introoVideo" muted loop playsinline preload="metadata">
+          <source src="videos/Introo.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="introo-text" id="introoText">
+        <p class="introo-kicker">featured project</p>
+        <h2>YouTube intro for Guess the Boxer</h2>
+        <p>I worked with The Square Circle podcast channel on their Guess the Boxer show, editing the full 40-minute episode. This is the intro I created to open it, using motion graphics and SFX. In long-form videos like this, the first few seconds decide whether people keep watching, and a strong intro sets the tone for everything that follows.</p>
+      </div>
+      <div class="ground slim"></div>
     </div>
-    <div class="proj proj-clickable" onclick="openVideo2()">
-      <h4>creative detours</h4>
-      <p>edits made just for fun, no brief attached.</p>
+  </section>
+
+  <!-- third page: ugc edit (videos/business_frame_final.mp4) -->
+  <section class="ugc-section" id="ugcSection">
+    <div class="ugc-stage" id="ugcStage">
+      <div class="introo-video-wrap ugc-video-wrap" id="ugcWrap" onclick="playVideo(this)">
+        <video muted loop playsinline preload="metadata">
+          <source src="videos/business_frame_final.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="introo-text ugc-text" id="ugcText">
+        <p class="introo-kicker">client project</p>
+        <h2>UGC edit for Business Frame</h2>
+        <p>I edited this talking-head reel to showcase the Business Frame Instagram page and help it grow. Motion graphics and catchy typography highlight the key words as they are spoken, so the message is easy to follow. Cutaways to the team's real work keep the pace moving and show viewers what the page is all about.</p>
+      </div>
+      <div class="ground slim"></div>
     </div>
-    <div class="proj proj-clickable" onclick="openVideo3()">
-      <h4>mograph edits</h4>
-      <p>edits made in after effects.</p>
+  </section>
+
+  <!-- fourth page: mograph edits fly out into a circle -->
+  <section class="ring-section" id="ringSection">
+    <div class="ring-stage" id="ringStage">
+      <h2 class="ring-title" id="ringTitle">mograph works</h2>
+      <div class="ring-card" onclick="playVideo(this)">
+        <video muted loop playsinline preload="metadata">
+          <source src="videos/golden.mp4#t=0.1" type="video/mp4">
+        </video>
+      </div>
+      <div class="ring-card" onclick="playVideo(this)">
+        <video muted loop playsinline preload="metadata">
+          <source src="videos/mograph.mp4#t=0.1" type="video/mp4">
+        </video>
+      </div>
+      <div class="ring-card" onclick="playVideo(this)">
+        <video muted loop playsinline preload="metadata">
+          <source src="videos/monalisa.mp4#t=0.1" type="video/mp4">
+        </video>
+      </div>
+      <div class="ring-card" onclick="playVideo(this)">
+        <video muted loop playsinline preload="metadata">
+          <source src="videos/running_post_final.mp4#t=0.1" type="video/mp4">
+        </video>
+      </div>
+      <div class="ground slim"></div>
     </div>
   </section>
 
@@ -643,8 +982,8 @@
         <div class="video-item">
           <div class="video-cover" onclick="playVideo(this)">
             <!-- 🎥 replace with your video file — its first frame is used as the cover -->
-            <video preload="metadata" playsinline muted>
-              <source src="videos/hanumankind.mp4" type="video/mp4">
+            <video preload="none" playsinline muted>
+              <source src="videos/hanumankind.mp4#t=0.1" type="video/mp4">
             </video>
             <div class="play-btn">▶</div>
           </div>
@@ -652,8 +991,8 @@
         </div>
         <div class="video-item">
           <div class="video-cover" onclick="playVideo(this)">
-            <video preload="metadata" playsinline muted>
-              <source src="videos/dhvani.mp4" type="video/mp4">
+            <video preload="none" playsinline muted>
+              <source src="videos/dhvani.mp4#t=0.1" type="video/mp4">
             </video>
             <div class="play-btn">▶</div>
           </div>
@@ -661,8 +1000,8 @@
         </div>
         <div class="video-item">
           <div class="video-cover" onclick="playVideo(this)">
-            <video preload="metadata" playsinline muted>
-              <source src="videos/raftaar.mp4" type="video/mp4">
+            <video preload="none" playsinline muted>
+              <source src="videos/raftaar.mp4#t=0.1" type="video/mp4">
             </video>
             <div class="play-btn">▶</div>
           </div>
@@ -681,21 +1020,19 @@
       <div class="video-gallery">
         <div class="video-item">
           <div class="video-cover" onclick="playVideo(this)">
-            <video preload="metadata" playsinline muted>
-              <source src="videos/1000212126.mp4" type="video/mp4">
+            <video preload="none" playsinline muted>
+              <source src="videos/1000212126.mp4#t=0.1" type="video/mp4">
             </video>
             <div class="play-btn">▶</div>
           </div>
-          <p class="video-caption">detour one</p>
         </div>
         <div class="video-item">
           <div class="video-cover" onclick="playVideo(this)">
-            <video preload="metadata" playsinline muted>
-              <source src="videos/1000212127.mp4" type="video/mp4">
+            <video preload="none" playsinline muted>
+              <source src="videos/1000212127.mp4#t=0.1" type="video/mp4">
             </video>
             <div class="play-btn">▶</div>
           </div>
-          <p class="video-caption">detour two</p>
         </div>
       </div>
     </div>
@@ -708,23 +1045,48 @@
         <button class="window-close" onclick="closeVideo3()">✕</button>
       </div>
       <div class="video-gallery">
+        <div class="video-item ratio-43">
+          <div class="video-cover" onclick="playVideo(this)">
+            <video preload="none" playsinline muted>
+              <source src="videos/mograph.mp4#t=0.1" type="video/mp4">
+            </video>
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
         <div class="video-item">
           <div class="video-cover" onclick="playVideo(this)">
-            <video preload="metadata" playsinline muted>
+            <video preload="none" playsinline muted>
+              <source src="videos/running_post_final.mp4#t=0.1" type="video/mp4">
+            </video>
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
+        <div class="video-item">
+          <div class="video-cover" onclick="playVideo(this)">
+            <video preload="none" playsinline muted>
               <source src="videos/golden.mp4#t=0.1" type="video/mp4">
             </video>
             <div class="play-btn">▶</div>
           </div>
-          <p class="video-caption">golden</p>
         </div>
-        <div class="video-item">
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="videoOverlay4">
+    <div class="window video-window">
+      <div class="window-titlebar">
+        <span>ugc edit</span>
+        <button class="window-close" onclick="closeVideo4()">✕</button>
+      </div>
+      <div class="video-gallery">
+        <div class="video-item portrait">
           <div class="video-cover" onclick="playVideo(this)">
-            <video preload="metadata" playsinline muted>
-              <source src="videos/monalisa.mp4#t=0.1" type="video/mp4">
+            <video preload="none" playsinline muted>
+              <source src="videos/business_frame_final.mp4#t=0.1" type="video/mp4">
             </video>
             <div class="play-btn">▶</div>
           </div>
-          <p class="video-caption">monalisa</p>
         </div>
       </div>
     </div>
@@ -746,10 +1108,10 @@
         <!-- 🖼️ replace with your actual photo -->
         <img class="about-photo" src="picture/me.jpg" alt="adithi">
         <h3>hey, this is adithi.</h3>
-        <p>i'm an engineering graduate by degree, but this is the field i'm building my career in, on purpose.</p>
-        <p>even as a student, i got to work with a handful of clients including one edit that hit 42M views on instagram. you can check it out on the <a href="#work-section" onclick="closeWindow(); goToWorkAndPlay();">works page</a>.</p>
-        <p>from snappy transitions to cute, aesthetic storytelling edits and mograph work. i do both short form and long form, whatever the story needs.</p>
-        <p>you can trust me with your story and you won't regret it.</p>
+        <p>Adithi is a video editor and motion graphics creative with 4 years of experience, helping brands and creators turn raw footage into engaging content. From product showcases, UGC-style edits and creative motion graphics to concert recaps, podcast reels and Instagram vlogs, she shapes each edit to fit its purpose and connect with its audience.</p>
+        <p>With a strong sense of storytelling, pacing and meme culture, Adithi creates attention-grabbing videos that help pages stand out and keep viewers watching. She has worked with international clients to create content for their social platforms, using After Effects, Premiere Pro and Photoshop.</p>
+        <p>One of her edits crossed 42M views on Instagram, and you can see it on the <a href="#introoSection" onclick="closeWindow(); goToWorkAndPlay();">works page</a>.</p>
+        <p>Hand her the raw clips, and her vision and skills will make them better.</p>
       `
     },
     links: {
@@ -757,7 +1119,8 @@
       html: `
         <p>find me elsewhere:</p>
         <div class="tag-row">
-          <a class="tag" href="https://www.instagram.com/adi._.thii?stkn=MXRjdnhwdGlhMGJuOQ==" target="_blank" rel="noopener">instagram</a>
+          <a class="tag" href="https://www.instagram.com/adi._.thii?stkn=MXRjdnhwdGlhMGJuOQ==" target="_blank" rel="noopener">instagram: @adi._.thii</a>
+          <a class="tag" href="https://www.instagram.com/amexhausted" target="_blank" rel="noopener">instagram: @amexhausted</a>
         </div>
       `
     },
@@ -797,7 +1160,7 @@
   }
 
   function scrollToWork(){
-    document.getElementById('work-section').scrollIntoView({ behavior:'smooth', block:'start' });
+    document.getElementById('introoSection').scrollIntoView({ behavior:'smooth', block:'start' });
   }
 
   function toggleDisclaimer(){
@@ -837,6 +1200,12 @@
   function closeVideo3(){
     document.getElementById('videoOverlay3').classList.remove('open');
   }
+  function openVideo4(){
+    document.getElementById('videoOverlay4').classList.add('open');
+  }
+  function closeVideo4(){
+    document.getElementById('videoOverlay4').classList.remove('open');
+  }
   function playVideo(coverEl){
     const source = coverEl.querySelector('video source').src;
     const lightboxVideo = document.getElementById('lightboxVideo');
@@ -863,6 +1232,9 @@
   document.getElementById('videoOverlay3').addEventListener('click', (e)=>{
     if(e.target.id === 'videoOverlay3') closeVideo3();
   });
+  document.getElementById('videoOverlay4').addEventListener('click', (e)=>{
+    if(e.target.id === 'videoOverlay4') closeVideo4();
+  });
 
   function openWindow(key){
     document.getElementById('win-title').textContent = content[key].title;
@@ -875,6 +1247,161 @@
   document.getElementById('overlay').addEventListener('click', (e)=>{
     if(e.target.id === 'overlay') closeWindow();
   });
+
+  /* ---------- intro animation ---------- */
+  let introDone = false;
+  function runIntro(){
+    if(introDone) return;
+    introDone = true;
+    const hero = document.querySelector('.hero');
+    const card = document.getElementById('aboutCard');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){
+      hero.classList.add('docked');
+      card.classList.add('open');
+      return;
+    }
+    const buttons = Array.from(document.querySelectorAll('.icons .icon-btn'));
+    const first = buttons.map(b => b.getBoundingClientRect());
+    hero.classList.add('docked');
+    const last = buttons.map(b => b.getBoundingClientRect());
+    buttons.forEach((b, i) => {
+      b.style.transition = 'none';
+      b.style.transform = 'translate(' + (first[i].left - last[i].left) + 'px,' + (first[i].top - last[i].top) + 'px)';
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      buttons.forEach((b, i) => {
+        b.style.transition = 'transform .9s cubic-bezier(.22,.8,.25,1) ' + (i * 70) + 'ms';
+        b.style.transform = '';
+      });
+    }));
+    setTimeout(() => card.classList.add('open'), 350);
+  }
+  function toggleAboutCard(){
+    if(!introDone){ runIntro(); return; }
+    document.getElementById('aboutCard').classList.toggle('open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.getElementById('aboutCardBody').innerHTML = content.about.html;
+  window.addEventListener('load', () => setTimeout(runIntro, 900));
+
+  /* ---------- showcase pages: the video scales 70% to 100% and slides to its side, the text comes in from the other side ---------- */
+  const scrollClamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const scrollEase = t => 1 - Math.pow(1 - t, 3);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setupShowcase(cfg){
+    const section = document.getElementById(cfg.section);
+    const stage = document.getElementById(cfg.stage);
+    const wrap = document.getElementById(cfg.wrap);
+    const text = document.getElementById(cfg.text);
+    const video = wrap.querySelector('video');
+    let ticking = false;
+
+    function update(){
+      ticking = false;
+      const total = section.offsetHeight - window.innerHeight;
+      const rect = section.getBoundingClientRect();
+      const p = reduceMotion ? 1 : scrollClamp(-rect.top / total, 0, 1);
+      const e = scrollEase(scrollClamp(p / 0.65, 0, 1));
+      const offset = stage.clientWidth / 2 - (wrap.offsetLeft + wrap.offsetWidth / 2);
+      wrap.style.transform = 'translateX(' + (offset * (1 - e)) + 'px) scale(' + (0.7 + 0.3 * e) + ')';
+      const t = scrollClamp((e - 0.35) / 0.65, 0, 1);
+      text.style.opacity = t;
+      text.style.transform = 'translateX(' + ((1 - t) * cfg.textFrom) + 'px)';
+    }
+    function requestUpdate(){
+      if(!ticking){ ticking = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    window.addEventListener('load', requestUpdate);
+    update();
+
+    // play quietly while the page is on screen, pause when it leaves
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if(en.isIntersecting){ video.play().catch(()=>{}); }
+          else { video.pause(); }
+        });
+      }, { threshold: 0.3 }).observe(stage);
+    }
+  }
+  setupShowcase({ section: 'introoSection', stage: 'introoStage', wrap: 'introoWrap', text: 'introoText', textFrom: 60 });
+  setupShowcase({ section: 'ugcSection', stage: 'ugcStage', wrap: 'ugcWrap', text: 'ugcText', textFrom: -60 });
+
+  /* ---------- mograph page: when the page comes into view, the four videos fly out of the middle into a circle, once, and stay there ---------- */
+  (function(){
+    const section = document.getElementById('ringSection');
+    const stage = document.getElementById('ringStage');
+    const title = document.getElementById('ringTitle');
+    const ground = stage.querySelector('.ground');
+    const cards = Array.from(stage.querySelectorAll('.ring-card'));
+    const base = [0, 90, 180, 270];      // top, right, bottom, left
+    const tilt = [-10, 7, -5, 9];        // slight messy tilt while they are stacked
+    const SWEEP = 140;                   // degrees the circle swings while it opens
+    const DURATION = 2200;               // milliseconds
+    const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    let progress = reduceMotion ? 1 : 0;
+    let started = reduceMotion;
+
+    function layout(){
+      const e = easeInOut(progress);
+      const W = stage.clientWidth;
+      const titleH = parseFloat(getComputedStyle(stage).getPropertyValue('--title-h')) || 0;
+      const H = stage.clientHeight - ground.offsetHeight - titleH;
+      const cw = cards[0].offsetWidth, ch = cards[0].offsetHeight;
+      const maxX = Math.max(0, W / 2 - cw / 2 - 16);
+      const maxY = Math.max(0, H / 2 - ch / 2 - 24);
+      let rx, ry;
+      if(W < 800){ rx = maxX; ry = Math.min(maxY, rx * 1.5); }
+      else { rx = ry = Math.min(maxX, maxY); }
+      const phi = -(1 - e) * SWEEP;
+      cards.forEach((c, i) => {
+        const th = (base[i] + phi) * Math.PI / 180;
+        const x = rx * e * Math.sin(th);
+        const y = -ry * e * Math.cos(th);
+        const rot = phi + (1 - e) * tilt[i];
+        const sc = 0.5 + 0.5 * e;
+        c.style.transform = 'translate(-50%, -50%) translate(' + x + 'px,' + y + 'px) rotate(' + rot + 'deg) scale(' + sc + ')';
+      });
+      title.style.opacity = scrollClamp((e - 0.75) / 0.25, 0, 1);
+    }
+    function play(){
+      if(started) return;
+      started = true;
+      const t0 = performance.now();
+      function step(now){
+        progress = Math.min(1, (now - t0) / DURATION);
+        layout();
+        if(progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    layout();
+    window.addEventListener('resize', layout);
+    window.addEventListener('load', layout);
+    // start as soon as this page fills the screen
+    function pageFillsScreen(){
+      const r = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      return (Math.min(r.bottom, vh) - Math.max(r.top, 0)) / vh >= 0.85;
+    }
+    function check(){
+      if(!started && pageFillsScreen()) play();
+    }
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+
+    // preview a video quietly when the mouse is over its card
+    cards.forEach(c => {
+      const v = c.querySelector('video');
+      c.addEventListener('pointerenter', ev => { if(ev.pointerType === 'mouse') v.play().catch(()=>{}); });
+      c.addEventListener('pointerleave', () => { v.pause(); v.currentTime = 0.1; });
+    });
+  })();
 </script>
 
 </body>
